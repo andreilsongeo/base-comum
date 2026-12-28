@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base Comum Escolar — Portal de Módulos</title>
+<style>
+  :root{
+    --fundo:#101a14; --painel:#18251c; --painel2:#1e2f23; --borda:#2e4a38;
+    --texto:#eef6ee; --suave:#b9cec0; --verde:#379f7a; --verde2:#78ae62;
+    --lima:#e0fbac; --erro:#ffb4a2; --raio:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fundo);color:var(--texto)}
+  button,input,select,textarea{font:inherit}
+  button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;background:var(--verde);color:#fff;font-weight:bold}
+  button.secundario{background:transparent;border:1px solid var(--borda);color:var(--texto)}
+  button:disabled{opacity:.55;cursor:wait}
+  input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(--borda);background:#0d150f;color:var(--texto)}
+  label{display:block;font-size:.9rem;color:var(--suave);margin:12px 0 5px}
+  .oculto{display:none!important}
+  .centro{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  .cartao{background:var(--painel);border:1px solid var(--borda);border-radius:var(--raio);padding:22px}
+  .login{width:min(520px,100%)}
+  .marca{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lima)}
+  h1{font-size:1.65rem;margin:.35rem 0} h2{font-size:1.25rem;margin:.2rem 0 1rem} h3{margin:.2rem 0 .5rem}
+  p{line-height:1.5;color:var(--suave)}
+  .erro{background:#3a1d16;color:var(--erro);border:1px solid #7a3b2a;padding:12px;border-radius:10px;margin-top:14px}
+  .ok{background:#173626;color:var(--lima);border:1px solid var(--verde);padding:12px;border-radius:10px;margin-top:14px}
+  .app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+  aside{background:#0c130e;border-right:1px solid var(--borda);padding:20px}
+  aside nav{display:grid;gap:8px;margin-top:24px}
+  aside nav button{text-align:left;background:transparent;color:var(--suave);border:1px solid transparent}
+  aside nav button.ativo{background:var(--painel2);color:var(--texto);border-color:var(--borda)}
+  main{padding:26px;max-width:1180px;width:100%;margin:0 auto}
+  .topo{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+  .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:18px 0}
+  .numero{font-size:2rem;font-weight:bold;color:var(--lima)}
+  .rotulo{color:var(--suave);font-size:.92rem}
+  .modulos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .selo{display:inline-block;padding:4px 9px;border-radius:999px;background:#263d2d;color:var(--lima);font-size:.8rem}
+  .abas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .abas button{background:transparent;border:1px solid var(--borda);color:var(--suave)}
+  .abas button.ativo{background:var(--verde);color:#fff}
+  table{width:100%;border-collapse:collapse;margin-top:14px}
+  th,td{text-align:left;padding:10px;border-bottom:1px solid var(--borda);vertical-align:top}
+  th{color:var(--lima);font-size:.85rem;text-transform:uppercase;letter-spacing:.04em}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .barra-massa{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--painel2);border:1px solid var(--borda);border-radius:12px;padding:10px;margin:12px 0}
+  .barra-massa select{width:auto}
+  tr.recente td{background:#24402e}
+  tr.problema td{color:var(--erro)} tr.conflito td{color:#ffd9a0} tr.existente td{color:var(--suave)}
+  td input[type=checkbox],th input[type=checkbox]{width:20px;height:20px}
+  .mini{padding:6px 10px;font-size:.85rem}
+  textarea{min-height:150px;font-family:Consolas,monospace}
+  @media(max-width:760px){
+    .app{grid-template-columns:1fr} aside{border-right:0;border-bottom:1px solid var(--borda)}
+    aside nav{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+    main{padding:18px}.duas{grid-template-columns:1fr}
+    table{display:block;overflow-x:auto;white-space:nowrap}
+  }
+</style>
+</head>
+<body>
+
+<section id="tela-carregando" class="centro">
+  <div class="cartao login"><div class="marca">Base Comum Escolar</div>
+  <h1>Carregando o portal…</h1><p>Conferindo a ligação com a planilha da escola.</p></div>
+</section>
+
+<section id="tela-instalacao" class="centro oculto">
+  <form id="form-instalacao" class="cartao login">
+    <div class="marca">Primeiro acesso</div>
+    <h1>Configurar o portal</h1>
+    <p>Este passo cria o administrador inicial e grava os dados básicos da escola na base. Nenhum estudante real é lançado aqui.</p>
+    <label>Nome da escola<input name="nomeEscola" required></label>
+    <div class="duas">
+      <label>Município<input name="municipio"></label>
+      <label>UF<input name="uf" maxlength="2" placeholder="RN"></label>
+    </div>
+    <label>Ano letivo ativo<input name="anoLetivo" inputmode="numeric" placeholder="2026"></label>
+    <label>Seu nome completo<input name="nome" required autocomplete="name"></label>
+    <label>Login do portal<input name="login" required autocomplete="username" placeholder="ex.: coordenacao"></label>
+    <label>Senha (mínimo 8 caracteres)<input name="senha" type="password" required minlength="8" autocomplete="new-password"></label>
+    <div class="acoes"><button id="btn-instalar" type="submit">Criar administrador e entrar</button></div>
+    <div id="msg-instalacao"></div>
+  </form>
+</section>
+
+<section id="tela-login" class="centro oculto">
+  <form id="form-login" class="cartao login">
+    <div class="marca">Base Comum Escolar</div>
+    <h1 id="titulo-login">Portal de Módulos</h1>
+    <p>Entre com o usuário do portal da sua escola.</p>
+    <label>Login<input name="login" required autocomplete="username"></label>
+    <label>Senha<input name="senha" type="password" required autocomplete="current-password"></label>
+    <div class="acoes"><button id="btn-entrar" type="submit">Entrar</button></div>
+    <div id="msg-login"></div>
+  </form>
+</section>
+
+<section id="tela-app" class="app oculto">
+  <aside>
+    <div class="marca">Base Comum</div>
+    <h2 id="escola-menu">Portal de Módulos</h2>
+    <p id="usuario-menu"></p>
+    <nav>
+      <button data-tela="inicio" class="ativo">Início</button>
+      <button data-tela="modulos">Módulos</button>
+      <button data-tela="base">Base comum</button>
+      <button data-tela="matriz">Matriz</button>
+      <button data-tela="semente">Importação · semente 2026</button>
+      <button data-tela="apoio">Apoio / NEE</button>
+      <button data-tela="config">Configuração</button>
+      <button id="btn-sair" class="secundario">Sair</button>
+    </nav>
+  </aside>
+
+  <main>
+    <div id="msg-app"></div>
+
+    <section data-pagina="inicio">
+      <div class="topo"><div>
+        <div class="marca">Visão geral</div>
+        <h1 id="escola-titulo">Escola</h1>
+        <p id="escola-sub"></p>
+      </div><span class="selo" id="versao-selo"></span></div>
+      <div class="grade" id="contagens"></div>
+      <div class="cartao">
+        <h3>Saúde da base</h3>
+        <p id="saude-base"></p>
+        <p>Passo 4 · semente 2026 → uso 2027: importador do backup da escola + sistema acadêmico com prévia e checkboxes, sobre a base dos passos 1 a 3.</p>
+      </div>
+    </section>
+
+    <section data-pagina="modulos" class="oculto">
+      <div class="marca">Ecossistema</div><h1>Módulos da escola</h1>
+      <p>Cada módulo continua independente e lê da mesma base. A ligação de cada um entra em passo próprio, sem misturar os projetos.</p>
+      <div class="modulos" id="lista-modulos"></div>
+    </section>
+
+    <section data-pagina="base" class="oculto">
+      <div class="marca">Cadastros compartilhados</div><h1>Base comum</h1>
+      <p>Menos digitação, mais cliques: cole a lista, confira a prévia com checkboxes, confirme — e corrija em massa o que precisar.</p>
+      <div class="abas" id="abas-base">
+        <button data-entidade="estudantes" class="ativo">Estudantes</button>
+        <button data-entidade="professores">Professores</button>
+        <button data-entidade="turmas">Turmas</button>
+        <button data-entidade="disciplinas">Disciplinas</button>
+        <button data-entidade="salas">Salas e ambientes</button>
+      </div>
+
+      <div class="cartao" id="cartao-importar">
+        <h3 id="titulo-importar">Inserir em massa colando a lista</h3>
+        <p id="ajuda-importar"></p>
+        <div id="destino-turma" class="oculto">
+          <label>Turma de destino
+            <select id="select-turma-destino"></select>
+          </label>
+          <div class="duas" id="nova-turma-campos">
+            <label>Ou crie a turma agora (nome)<input id="nova-turma-nome" placeholder="Ex.: 1ª série A"></label>
+            <label>Turno
+              <select id="nova-turma-turno"><option value="">—</option><option>MANHA</option><option>TARDE</option><option>NOITE</option><option>INTEGRAL</option></select>
+            </label>
+          </div>
+        </div>
+        <label>Lista (uma pessoa/item por linha; tabulação, vírgula ou ponto e vírgula)
+          <textarea id="texto-lista" placeholder="Cole aqui a lista de assinatura: matrícula e nome completo"></textarea>
+        </label>
+        <div class="acoes">
+          <button type="button" id="btn-previa">Gerar prévia</button>
+          <button type="button" id="btn-limpar-lista" class="secundario">Limpar</button>
+        </div>
+        <div id="msg-importar"></div>
+        <div id="previa-importacao"></div>
+      </div>
+
+      <div class="cartao" style="margin-top:14px">
+        <h3 id="titulo-lista">Estudantes</h3>
+        <label>Buscar<input id="busca-base" placeholder="Digite para filtrar"></label>
+        <div class="barra-massa">
+          <label style="margin:0"><input type="checkbox" id="selecionar-todos" style="width:20px;height:20px"> Selecionar todos os visíveis</label>
+          <span id="contagem-selecao">0 selecionado(s)</span>
+          <span id="acoes-massa"></span>
+        </div>
+        <div class="barra-massa">
+          <strong>Editar os selecionados:</strong>
+          <select id="massa-campo"></select>
+          <span id="massa-valor-wrap"></span>
+          <button type="button" class="mini" id="btn-massa-editar">Aplicar aos selecionados</button>
+        </div>
+        <p id="resumo-lista"></p>
+        <div id="tabela-base"></div>
+      </div>
+
+      <div class="cartao oculto" id="cartao-editar" style="margin-top:14px">
+        <h3 id="titulo-editar">Editar registro</h3>
+        <form id="form-editar"></form>
+        <div id="msg-editar"></div>
+      </div>
+    </section>
+
+    <section data-pagina="matriz" class="oculto">
+      <div class="marca">Quem dá o quê, onde</div><h1>Matriz professor × disciplina × turma</h1>
+      <p>Escolha a turma, marque as disciplinas, escolha o professor e as aulas semanais — e salve tudo de uma vez. Tirar o professor de uma disciplina encerra a alocação, sem apagar o histórico.</p>
+      <div class="cartao">
+        <div class="duas">
+          <label>Turma<select id="matriz-turma"></select></label>
+          <label>Diretor(a) de turma<select id="matriz-diretor"></select></label>
+        </div>
+        <div class="barra-massa">
+          <label style="margin:0"><input type="checkbox" id="matriz-todos" style="width:20px;height:20px"> Marcar todas as disciplinas</label>
+          <span id="matriz-resumo"></span>
+        </div>
+        <div id="matriz-grade"></div>
+        <div class="acoes">
+          <button type="button" id="btn-matriz-salvar">Salvar matriz da turma</button>
+        </div>
+        <div id="msg-matriz"></div>
+      </div>
+      <div class="cartao" style="margin-top:14px">
+        <h3>Copiar de outra turma</h3>
+        <p>Traz professores e aulas da turma de origem só para as disciplinas que ainda estão sem professor nesta turma. Nada do que já está montado é sobrescrito.</p>
+        <div class="barra-massa">
+          <select id="matriz-origem"></select>
+          <button type="button" class="mini" id="btn-matriz-copiar">Copiar para esta turma</button>
+        </div>
+      </div>
+      <div class="cartao" style="margin-top:14px">
+        <h3>Carga semanal por professor</h3>
+        <div id="matriz-cargas"></div>
+      </div>
+    </section>
+
+    <section data-pagina="semente" class="oculto">
+      <div class="marca">Passo 4 · semente 2026 → uso 2027</div>
+      <h1>Importação · semente 2026</h1>
+      <p>Alimenta a base com o que já existe: backup da escola (matriz,
+      grade e calendário do 1º semestre) e sistema acadêmico estadual
+      (pessoas, formação, habilitações e CH). Tudo entra etiquetado como
+      semente de 2026 para uso em 2027, com prévia e checkboxes antes de
+      gravar. Só gestão/coordenação importa.</p>
+      <div class="cartao">
+        <h3>1. Selecione os três arquivos</h3>
+        <label>Backup JSON (o arquivo que você já tem)
+          <input type="file" id="arquivo-backup" accept=".json,application/json">
+        </label>
+        <label>CSV de vagas acadêmicas do sistema acadêmico
+          <input type="file" id="arquivo-acad" accept=".csv,text/csv">
+        </label>
+        <label>CSV de vagas administrativas do sistema acadêmico
+          <input type="file" id="arquivo-admin" accept=".csv,text/csv">
+        </label>
+        <p>Sem arquivo à mão? Cole o conteúdo nos campos abaixo.</p>
+        <label>Backup JSON (colar)<textarea id="semente-backup"></textarea></label>
+        <label>Vagas acadêmicas CSV (colar)<textarea id="semente-acad"></textarea></label>
+        <label>Vagas administrativas CSV (colar)<textarea id="semente-admin"></textarea></label>
+        <div class="acoes">
+          <button type="button" id="btn-semente-previa">Gerar prévia da importação</button>
+        </div>
+        <div id="msg-semente"></div>
+        <div id="previa-semente"></div>
+      </div>
+    </section>
+
+    <section data-pagina="apoio" class="oculto">
+      <div class="marca">Atendimento, sem exposição</div><h1>Apoio / NEE</h1>
+      <p>O portal separa duas camadas: a <strong>restrita</strong> (atipia, laudo, especificidade e CIDs), visível só para coordenação/AEE em passo próprio de cadastro; e a <strong>operacional</strong>, que é o que AlocaSim e aplicação de provas usam para atender.</p>
+      <div class="grade" id="contagens-apoio"></div>
+      <div class="cartao">
+        <h3>Regra que o sistema obedece</h3>
+        <p>CID e laudo nunca aparecem em lista de sala, gabarito ou folha de redação. Sala de educação especial não é automática pelo CID: vale o atendimento definido pela escola para cada estudante.</p>
+        <p>Neste passo o portal só mostra contagens operacionais. O cadastro detalhado do apoio entra depois, com tela própria e acesso restrito.</p>
+      </div>
+    </section>
+
+    <section data-pagina="config" class="oculto">
+      <div class="marca">Escola</div><h1>Configuração</h1>
+      <form id="form-config" class="cartao">
+        <label>Nome da escola<input name="nomeEscola"></label>
+        <label>Subtítulo<input name="subtitulo"></label>
+        <div class="duas">
+          <label>Município<input name="municipio"></label>
+          <label>UF<input name="uf" maxlength="2"></label>
+        </div>
+        <label>Ano letivo ativo<input name="anoLetivo" inputmode="numeric"></label>
+        <label>Endereço<input name="endereco"></label>
+        <div class="acoes"><button id="btn-config" type="submit">Salvar configuração</button></div>
+        <div id="msg-config"></div>
+      </form>
+    </section>
+  </main>
+</section>
+
+<script>
+var token = sessionStorage.getItem('portal_token') || '';
+var painel = null;
+var entidadeAtual = 'estudantes';
+
+var MODULOS = [
+  ['EduPonto','Registro das aulas dadas, livro de ponto e relatórios de assinatura.','Lê turmas, disciplinas, professores e matriz de alocação.'],
+  ['AlocaSim','Alocação em salas para provas/simulados, gabaritos nomeados e folha de redação.','Lê estudantes, turmas, salas e a camada operacional do apoio/NEE.'],
+  ['CDD — Conselho de Classe','Diagnóstico qualitativo da turma e prontuário para as famílias.','Lê turmas, matrículas, diretor de turma e apoio operacional.'],
+  ['Edutime','Geração do horário escolar.','Lê matriz professor × disciplina × turma, tempos e salas.'],
+  ['Eletiva WEB','Inscrição em eletivas com prioridades e comprovante.','Lê estudantes, turmas e oferta curricular.'],
+  ['Estratégia SISU','Planejamento ENEM/SISU dos estudantes da 3ª série.','Lê estudantes e turmas da 3ª série.']
+];
+
+var FORMULARIOS = {
+  turmas: { titulo:'Turmas', novo:'Nova turma', campos:[
+    ['nome_turma','Nome da turma','text','Ex.: 8º ano C'],
+    ['ano_letivo','Ano letivo','text','Ex.: 2026'],
+    ['etapa','Etapa','select',['','FUNDAMENTAL','MEDIO']],
+    ['serie_ano','Série/ano','text','Ex.: 8º ano'],
+    ['turno','Turno','select',['','MANHA','TARDE','NOITE','INTEGRAL']],
+    ['tipo_turma','Tipo','select',['REGULAR','ELETIVA','APE','PCA','GRUPO','OUTRA']]
+  ]},
+  disciplinas: { titulo:'Disciplinas', novo:'Nova disciplina', campos:[
+    ['nome_disciplina','Nome da disciplina','text','Ex.: Geografia'],
+    ['sigla','Sigla','text','Ex.: GEO'],
+    ['area_conhecimento','Área','select',['','LINGUAGENS','MATEMATICA','CIENCIAS_NATUREZA','CIENCIAS_HUMANAS','SEM_AREA']],
+    ['etapa','Etapa','select',['','FUNDAMENTAL','MEDIO']],
+    ['tipo_disciplina','Tipo','select',['REGULAR','ELETIVA','APROFUNDAMENTO','PROJETO','OUTRA']]
+  ]},
+  salas: { titulo:'Salas e ambientes', novo:'Nova sala/ambiente', campos:[
+    ['nome_sala','Nome da sala','text','Ex.: Sala de recursos'],
+    ['tipo_ambiente','Tipo','select',['SALA_AULA','SALA_EDUCACAO_ESPECIAL','SALA_RECURSO_AEE','SALA_ATENDIMENTO_INDIVIDUALIZADO','SALA_APOIO','LABORATORIO','BIBLIOTECA','AUDITORIO','QUADRA','OUTRO']],
+    ['capacidade','Capacidade geral','number',''],
+    ['capacidade_atendimento_nee','Capacidade de atendimento NEE','number',''],
+    ['uso_educacao_especial','Uso para educação especial','select',['NAO','SIM']],
+    ['acessivel','Acessível','select',['NAO','SIM']],
+    ['localizacao','Localização','text','Ex.: Bloco B, térreo']
+  ]},
+  pessoas: { titulo:'Pessoas', novo:'', campos:[] }
+};
+
+function chamar(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  return new Promise(function(resolve, reject) {
+    var runner = google.script.run
+      .withSuccessHandler(resolve)
+      .withFailureHandler(function(e){ reject(new Error(e.message || String(e))); });
+    runner[fn].apply(runner, args);
+  });
+}
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, function(c) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function mostrar(id) {
+  ['tela-carregando','tela-instalacao','tela-login','tela-app'].forEach(function(x) {
+    document.getElementById(x).classList.toggle('oculto', x !== id);
+  });
+}
+function mensagem(id, texto, tipo) {
+  document.getElementById(id).innerHTML = texto
+    ? '<div class="' + (tipo || 'erro') + '">' + esc(texto) + '</div>' : '';
+}
+function dadosForm(form) {
+  var d = {};
+  new FormData(form).forEach(function(v, k){ d[k] = v; });
+  return d;
+}
+
+function iniciar() {
+  chamar('portalStatus').then(function(st) {
+    if (!st.temUsuarios) { mostrar('tela-instalacao'); return; }
+    if (st.nomeEscola) document.getElementById('titulo-login').textContent = st.nomeEscola;
+    if (token) { carregarPainel(); } else { mostrar('tela-login'); }
+  }).catch(function(e) {
+    mostrar('tela-login');
+    mensagem('msg-login', 'Não consegui falar com a base: ' + e.message);
+  });
+}
+
+function entrarCom(resposta) {
+  token = resposta.token;
+  sessionStorage.setItem('portal_token', token);
+  carregarPainel();
+}
+
+function carregarPainel() {
+  chamar('obterPainel', token).then(function(p) {
+    painel = p;
+    mostrar('tela-app');
+    desenharPainel();
+    carregarBase();
+  }).catch(function(e) {
+    token = ''; sessionStorage.removeItem('portal_token');
+    mostrar('tela-login');
+    mensagem('msg-login', e.message);
+  });
+}
+
+function cartaoNumero(rotulo, valor) {
+  return '<div class="cartao"><div class="numero">' + esc(valor) +
+    '</div><div class="rotulo">' + esc(rotulo) + '</div></div>';
+}
+
+function desenharPainel() {
+  var e = painel.escola, c = painel.contagens;
+  document.getElementById('escola-menu').textContent = e.nome || 'Portal de Módulos';
+  document.getElementById('usuario-menu').textContent =
+    painel.usuario.nome + ' · ' + painel.usuario.perfil_acesso;
+  document.getElementById('escola-titulo').textContent = e.nome || 'Escola ainda sem nome';
+  document.getElementById('escola-sub').textContent =
+    [e.subtitulo, [e.municipio, e.uf].filter(Boolean).join('/'),
+     e.anoLetivoAtivo ? 'Ano letivo ' + e.anoLetivoAtivo : '']
+     .filter(Boolean).join(' · ');
+  document.getElementById('versao-selo').textContent =
+    'Base v' + (e.versaoBase || '?') + ' · Portal ' + painel.versao + ' · passo 4 · semente 2026 → uso 2027';
+  document.getElementById('contagens').innerHTML =
+    cartaoNumero('Estudantes (papel)', c.estudantes) +
+    cartaoNumero('Matrículas cursando', c.matriculasAtivas) +
+    cartaoNumero('Professores', c.professores) +
+    cartaoNumero('Turmas', c.turmas) +
+    cartaoNumero('Disciplinas', c.disciplinas) +
+    cartaoNumero('Salas/ambientes', c.salas) +
+    cartaoNumero('Salas de educação especial', c.salasEducacaoEspecial) +
+    cartaoNumero('Alocações na matriz', c.alocacoesMatriz);
+  var s = painel.saudeBase;
+  document.getElementById('saude-base').textContent = s.abasFaltando.length
+    ? 'Atenção: faltam abas na base: ' + s.abasFaltando.join(', ') + '.'
+    : 'As ' + s.abasEsperadas + ' abas esperadas estão presentes na planilha.';
+  var a = painel.apoioOperacional;
+  document.getElementById('contagens-apoio').innerHTML =
+    cartaoNumero('Registros de apoio ativos', a.registrosAtivos) +
+    cartaoNumero('Sala de educação especial', a.salaEducacaoEspecial) +
+    cartaoNumero('Atendimento individualizado', a.atendimentoIndividualizado) +
+    cartaoNumero('Com acompanhante', a.comAcompanhante) +
+    cartaoNumero('Prova adaptada', a.provaAdaptada) +
+    cartaoNumero('Tempo extra', a.tempoExtra);
+  document.getElementById('lista-modulos').innerHTML = MODULOS.map(function(m) {
+    return '<div class="cartao"><span class="selo">Aguardando ligação</span>' +
+      '<h3>' + esc(m[0]) + '</h3><p>' + esc(m[1]) + '</p><p><strong>Na base:</strong> ' +
+      esc(m[2]) + '</p></div>';
+  }).join('');
+  var f = document.getElementById('form-config');
+  f.nomeEscola.value = e.nome; f.subtitulo.value = e.subtitulo;
+  f.municipio.value = e.municipio; f.uf.value = e.uf; f.anoLetivo.value = e.anoLetivoAtivo;
+}
+
+function desenharFormulario() {
+  var def = FORMULARIOS[entidadeAtual];
+  document.getElementById('titulo-lista').textContent = def.titulo;
+  document.getElementById('titulo-novo').textContent = def.novo || def.titulo;
+  var form = document.getElementById('form-novo');
+  var cartao = document.getElementById('cartao-novo');
+  if (!def.campos.length) {
+    cartao.classList.add('oculto'); form.innerHTML = ''; return;
+  }
+  cartao.classList.remove('oculto');
+  form.innerHTML = def.campos.map(function(campo) {
+    var nome = campo[0], rotulo = campo[1], tipo = campo[2], extra = campo[3];
+    if (tipo === 'select') {
+      return '<label>' + esc(rotulo) + '<select name="' + nome + '">' +
+        extra.map(function(o){ return '<option value="' + esc(o) + '">' + esc(o || '—') + '</option>'; }).join('') +
+        '</select></label>';
+    }
+    return '<label>' + esc(rotulo) + '<input name="' + nome + '" type="' + tipo +
+      '" placeholder="' + esc(extra || '') + '"></label>';
+  }).join('') + '<div class="acoes"><button type="submit">Salvar</button></div>';
+}
+
+function carregarBase() {
+  desenharFormulario();
+  var busca = document.getElementById('busca-base').value;
+  chamar('listarBase', token, entidadeAtual, busca, 100).then(function(r) {
+    document.getElementById('resumo-lista').textContent =
+      r.total === 0 ? 'Nenhum registro ainda.' :
+      'Mostrando ' + r.mostrando + ' de ' + r.total + ' registro(s).';
+    if (!r.itens.length) {
+      document.getElementById('tabela-base').innerHTML =
+        '<p>Quando houver cadastro, ele aparece aqui.</p>';
+      return;
+    }
+    var colunas = Object.keys(r.itens[0]).filter(function(c){ return c.indexOf('id_') !== 0; });
+    document.getElementById('tabela-base').innerHTML = '<table><thead><tr>' +
+      colunas.map(function(c){ return '<th>' + esc(c.replace(/_/g, ' ')) + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + r.itens.map(function(item) {
+        return '<tr>' + colunas.map(function(c){
+          return '<td>' + esc(item[c]) + '</td>'; }).join('') + '</tr>';
+      }).join('') + '</tbody></table>';
+  }).catch(function(e) {
+    document.getElementById('resumo-lista').textContent = e.message;
+    document.getElementById('tabela-base').innerHTML = '';
+  });
+}
+
+document.getElementById('form-instalacao').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var btn = document.getElementById('btn-instalar');
+  btn.disabled = true; btn.textContent = 'Criando…';
+  chamar('configurarPrimeiroAdmin', dadosForm(ev.target)).then(entrarCom)
+    .catch(function(e){ mensagem('msg-instalacao', e.message); })
+    .finally(function(){ btn.disabled = false; btn.textContent = 'Criar administrador e entrar'; });
+});
+
+document.getElementById('form-login').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var d = dadosForm(ev.target);
+  var btn = document.getElementById('btn-entrar');
+  btn.disabled = true; btn.textContent = 'Entrando…';
+  chamar('entrar', d.login, d.senha).then(entrarCom)
+    .catch(function(e){ mensagem('msg-login', e.message); })
+    .finally(function(){ btn.disabled = false; btn.textContent = 'Entrar'; });
+});
+
+document.getElementById('btn-sair').addEventListener('click', function() {
+  chamar('sair', token).finally(function() {
+    token = ''; sessionStorage.removeItem('portal_token');
+    mostrar('tela-login');
+  });
+});
+
+document.querySelectorAll('aside nav button[data-tela]').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('aside nav button[data-tela]').forEach(function(b){
+      b.classList.toggle('ativo', b === btn); });
+    document.querySelectorAll('[data-pagina]').forEach(function(p){
+      p.classList.toggle('oculto', p.dataset.pagina !== btn.dataset.tela); });
+    if (btn.dataset.tela === 'matriz') carregarMatriz();
+  });
+});
+
+document.querySelectorAll('#abas-base button').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    entidadeAtual = btn.dataset.entidade;
+    document.querySelectorAll('#abas-base button').forEach(function(b){
+      b.classList.toggle('ativo', b === btn); });
+    selecionados = {}; recentes = {}; previaAtual = null;
+    document.getElementById('previa-importacao').innerHTML = '';
+    mensagem('msg-importar', '');
+    carregarBase();
+  });
+});
+
+var buscaTimer;
+document.getElementById('busca-base').addEventListener('input', function() {
+  clearTimeout(buscaTimer);
+  buscaTimer = setTimeout(carregarBase, 350);
+});
+
+
+document.getElementById('form-config').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var btn = document.getElementById('btn-config');
+  btn.disabled = true; btn.textContent = 'Salvando…';
+  chamar('salvarConfiguracao', token, dadosForm(ev.target)).then(function() {
+    mensagem('msg-config', 'Configuração salva.', 'ok');
+    chamar('obterPainel', token).then(function(p){ painel = p; desenharPainel(); });
+  }).catch(function(e){ mensagem('msg-config', e.message); })
+    .finally(function(){ btn.disabled = false; btn.textContent = 'Salvar configuração'; });
+});
+
+/* ===== Passo 2: massa, checkboxes, edição e exclusão (encerrar) ===== */
+var itensBase = [];
+var selecionados = {};
+var recentes = {};
+var previaAtual = null;
+var editandoId = null;
+
+var AJUDA_IMPORTACAO = {
+  estudantes: 'Cole a lista de assinatura: matrícula e nome completo, em qualquer ordem, com ou sem cabeçalho. Escolha a turma de destino antes da prévia.',
+  professores: 'Uma linha por professor: matrícula funcional e nome (e-mail e papel são opcionais). Sem matrícula, o casamento é pelo nome.',
+  turmas: 'Uma linha por turma: nome; etapa; série/ano; turno; tipo; ano letivo. Só o nome é obrigatório.',
+  disciplinas: 'Uma linha por disciplina: nome; sigla; área; etapa; tipo. Só o nome é obrigatório.',
+  salas: 'Uma linha por sala: nome; tipo; capacidade; educação especial (SIM/NAO); capacidade NEE; localização. Só o nome é obrigatório.'
+};
+var TITULOS = { estudantes:'Estudantes', professores:'Professores', turmas:'Turmas',
+  disciplinas:'Disciplinas', salas:'Salas e ambientes' };
+var COLUNAS_LISTA = {
+  estudantes: ['numero_matricula','nome_completo','turma','ano_letivo','situacao','nee'],
+  professores: ['matricula_funcional','nome_completo','papel','email_institucional','status'],
+  turmas: ['nome_turma','ano_letivo','etapa','serie_ano','turno','tipo_turma','status'],
+  disciplinas: ['nome_disciplina','sigla','area_conhecimento','etapa','tipo_disciplina','status'],
+  salas: ['nome_sala','tipo_ambiente','capacidade','acessivel','uso_educacao_especial','capacidade_atendimento_nee','localizacao','status']
+};
+var CAMPOS_EDICAO = {
+  estudantes: [['numero_matricula','Matrícula'],['nome_completo','Nome completo'],['nome_social','Nome social'],['situacao','Situação','select',['CURSANDO','TRANSFERIDO','EVADIDO','CONCLUIDO']]],
+  professores: [['matricula_funcional','Matrícula funcional'],['nome_completo','Nome completo'],['email_institucional','E-mail institucional'],['papel','Papel','select',['PROFESSOR','PROFESSOR_ESPECIALISTA_AEE']],['status','Status','select',['ATIVO','ENCERRADO']]],
+  turmas: [['nome_turma','Nome da turma'],['ano_letivo','Ano letivo'],['etapa','Etapa','select',['','FUNDAMENTAL','MEDIO']],['serie_ano','Série/ano'],['turno','Turno','select',['','MANHA','TARDE','NOITE','INTEGRAL']],['tipo_turma','Tipo','select',['REGULAR','ELETIVA','APE','PCA','GRUPO','OUTRA']],['status','Status','select',['ATIVA','INATIVA']]],
+  disciplinas: [['nome_disciplina','Nome'],['sigla','Sigla'],['area_conhecimento','Área','select',['','LINGUAGENS','MATEMATICA','CIENCIAS_NATUREZA','CIENCIAS_HUMANAS','SEM_AREA']],['etapa','Etapa','select',['','FUNDAMENTAL','MEDIO']],['tipo_disciplina','Tipo','select',['REGULAR','ELETIVA','APROFUNDAMENTO','PROJETO','OUTRA']],['status','Status','select',['ATIVA','INATIVA']]],
+  salas: [['nome_sala','Nome da sala'],['tipo_ambiente','Tipo','select',['SALA_AULA','SALA_EDUCACAO_ESPECIAL','SALA_RECURSO_AEE','SALA_ATENDIMENTO_INDIVIDUALIZADO','SALA_APOIO','LABORATORIO','BIBLIOTECA','AUDITORIO','QUADRA','OUTRO']],['capacidade','Capacidade'],['uso_educacao_especial','Educação especial','select',['NAO','SIM']],['capacidade_atendimento_nee','Capacidade NEE'],['localizacao','Localização'],['status','Status','select',['ATIVA','INATIVA','MANUTENCAO']]]
+};
+
+function opcoesImportacao() {
+  if (entidadeAtual !== 'estudantes') return {};
+  var sel = document.getElementById('select-turma-destino');
+  var nomeNova = document.getElementById('nova-turma-nome').value.trim();
+  if (nomeNova) {
+    return { nova_turma: { nome_turma: nomeNova,
+      turno: document.getElementById('nova-turma-turno').value } };
+  }
+  return { id_turma: sel.value };
+}
+
+function carregarTurmasDestino() {
+  return chamar('listarCadastro', token, 'turmas', '', 500).then(function(r) {
+    var sel = document.getElementById('select-turma-destino');
+    var atual = sel.value;
+    sel.innerHTML = '<option value="">— escolha a turma —</option>' +
+      r.itens.filter(function(t){ return t.status !== 'INATIVA'; }).map(function(t) {
+        return '<option value="' + esc(t.id) + '">' + esc(t.nome_turma) +
+          (t.ano_letivo ? ' · ' + esc(t.ano_letivo) : '') + '</option>';
+      }).join('');
+    if (atual) sel.value = atual;
+  }).catch(function(){});
+}
+
+function atualizarSelecao() {
+  var n = Object.keys(selecionados).filter(function(k){ return selecionados[k]; }).length;
+  document.getElementById('contagem-selecao').textContent = n + ' selecionado(s)';
+  var acoes = '';
+  if (entidadeAtual === 'estudantes') {
+    acoes = '<select id="massa-turma"></select>' +
+      '<button type="button" class="mini" id="btn-massa-mover">Mover para a turma</button>' +
+      '<button type="button" class="mini secundario" id="btn-massa-encerrar">Encerrar matrículas</button>' +
+      '<button type="button" class="mini secundario" id="btn-massa-reativar">Reativar</button>';
+  } else {
+    acoes = '<button type="button" class="mini secundario" id="btn-massa-encerrar">Excluir (encerrar/inativar)</button>' +
+      '<button type="button" class="mini secundario" id="btn-massa-reativar">Reativar</button>';
+  }
+  document.getElementById('acoes-massa').innerHTML = acoes;
+  var selMassa = document.getElementById('massa-turma');
+  if (selMassa) {
+    var selDestino = document.getElementById('select-turma-destino');
+    selMassa.innerHTML = selDestino.innerHTML;
+  }
+  var ligar = function(id, acao) {
+    var b = document.getElementById(id);
+    if (b) b.addEventListener('click', function(){ executarMassa(acao); });
+  };
+  ligar('btn-massa-encerrar', 'encerrar');
+  ligar('btn-massa-reativar', 'reativar');
+  ligar('btn-massa-mover', 'mover_turma');
+}
+
+function executarMassa(acao) {
+  var ids = Object.keys(selecionados).filter(function(k){ return selecionados[k]; });
+  if (!ids.length) { alert('Selecione pelo menos um registro nos checkboxes.'); return; }
+  var opcoes = {};
+  if (acao === 'mover_turma') {
+    opcoes.id_turma = document.getElementById('massa-turma').value;
+    if (!opcoes.id_turma) { alert('Escolha a turma de destino.'); return; }
+  }
+  if (acao === 'encerrar' && !confirm('Encerrar/inativar ' + ids.length +
+      ' registro(s)? O histórico fica guardado e dá para reativar depois.')) return;
+  chamar('acaoEmMassa', token, entidadeAtual, ids, acao, opcoes).then(function(r) {
+    selecionados = {};
+    mensagem('msg-importar', r.feitos + ' registro(s) atualizado(s) em massa.', 'ok');
+    carregarBase();
+    chamar('obterPainel', token).then(function(p){ painel = p; desenharPainel(); });
+  }).catch(function(e){ mensagem('msg-importar', e.message); });
+}
+
+function carregarBase() {
+  document.getElementById('titulo-lista').textContent = TITULOS[entidadeAtual];
+  document.getElementById('ajuda-importar').textContent = AJUDA_IMPORTACAO[entidadeAtual];
+  document.getElementById('destino-turma').classList.toggle('oculto', entidadeAtual !== 'estudantes');
+  var busca = document.getElementById('busca-base').value;
+  var promessa = entidadeAtual === 'estudantes' ? carregarTurmasDestino() : Promise.resolve();
+  promessa.then(function() {
+    return chamar('listarCadastro', token, entidadeAtual, busca, 300);
+  }).then(function(r) {
+    itensBase = r.itens;
+    document.getElementById('resumo-lista').textContent = r.total === 0
+      ? 'Nenhum registro ainda. Cole uma lista acima para começar.'
+      : 'Mostrando ' + r.mostrando + ' de ' + r.total + ' registro(s).';
+    var colunas = COLUNAS_LISTA[entidadeAtual];
+    document.getElementById('tabela-base').innerHTML = !r.itens.length ? '' :
+      '<table><thead><tr><th></th>' +
+      colunas.map(function(c){ return '<th>' + esc(c.replace(/_/g,' ')) + '</th>'; }).join('') +
+      '<th>Ações</th></tr></thead><tbody>' +
+      r.itens.map(function(item) {
+        return '<tr class="' + (recentes[item.id] ? 'recente' : '') + '">' +
+          '<td><input type="checkbox" class="chk-item" data-id="' + esc(item.id) + '"' +
+            (selecionados[item.id] ? ' checked' : '') + '></td>' +
+          colunas.map(function(c){ return '<td>' + esc(item[c]) + '</td>'; }).join('') +
+          '<td><button type="button" class="mini secundario btn-editar" data-id="' + esc(item.id) + '">Editar</button> ' +
+          '<button type="button" class="mini secundario btn-excluir" data-id="' + esc(item.id) + '">Excluir</button></td></tr>';
+      }).join('') + '</tbody></table>';
+    document.querySelectorAll('.chk-item').forEach(function(chk) {
+      chk.addEventListener('change', function() {
+        selecionados[chk.dataset.id] = chk.checked;
+        atualizarSelecao();
+      });
+    });
+    document.querySelectorAll('.btn-editar').forEach(function(b) {
+      b.addEventListener('click', function(){ abrirEdicao(b.dataset.id); });
+    });
+    document.querySelectorAll('.btn-excluir').forEach(function(b) {
+      b.addEventListener('click', function() {
+        selecionados = {}; selecionados[b.dataset.id] = true;
+        executarMassa('encerrar');
+      });
+    });
+    atualizarSelecao();
+    desenharEdicaoMassa();
+  }).catch(function(e) {
+    document.getElementById('resumo-lista').textContent = e.message;
+  });
+}
+
+function abrirEdicao(id) {
+  var item = itensBase.filter(function(i){ return i.id === id; })[0];
+  if (!item) return;
+  editandoId = id;
+  document.getElementById('cartao-editar').classList.remove('oculto');
+  document.getElementById('titulo-editar').textContent = 'Editar — ' + TITULOS[entidadeAtual];
+  var campos = CAMPOS_EDICAO[entidadeAtual];
+  document.getElementById('form-editar').innerHTML = campos.map(function(campo) {
+    var nome = campo[0], rotulo = campo[1], tipo = campo[2], opcoes = campo[3];
+    if (tipo === 'select') {
+      return '<label>' + esc(rotulo) + '<select name="' + nome + '">' +
+        opcoes.map(function(o) {
+          return '<option value="' + esc(o) + '"' +
+            (String(item[nome] || '') === o ? ' selected' : '') + '>' + esc(o || '—') + '</option>';
+        }).join('') + '</select></label>';
+    }
+    return '<label>' + esc(rotulo) + '<input name="' + nome + '" value="' +
+      esc(item[nome] || '') + '"></label>';
+  }).join('') + '<div class="acoes"><button type="submit">Salvar correção</button>' +
+    '<button type="button" class="secundario" id="btn-cancelar-edicao">Cancelar</button></div>';
+  document.getElementById('btn-cancelar-edicao').addEventListener('click', function() {
+    document.getElementById('cartao-editar').classList.add('oculto');
+  });
+  document.getElementById('cartao-editar').scrollIntoView({ behavior:'smooth' });
+}
+
+document.getElementById('form-editar').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  chamar('editarRegistro', token, entidadeAtual, editandoId, dadosForm(ev.target))
+    .then(function() {
+      document.getElementById('cartao-editar').classList.add('oculto');
+      mensagem('msg-importar', 'Correção salva.', 'ok');
+      carregarBase();
+    }).catch(function(e){ mensagem('msg-editar', e.message); });
+});
+
+document.getElementById('selecionar-todos').addEventListener('change', function(ev) {
+  itensBase.forEach(function(item){ selecionados[item.id] = ev.target.checked; });
+  document.querySelectorAll('.chk-item').forEach(function(chk){ chk.checked = ev.target.checked; });
+  atualizarSelecao();
+});
+
+document.getElementById('btn-limpar-lista').addEventListener('click', function() {
+  document.getElementById('texto-lista').value = '';
+  document.getElementById('previa-importacao').innerHTML = '';
+  previaAtual = null;
+  mensagem('msg-importar', '');
+});
+
+document.getElementById('btn-previa').addEventListener('click', function() {
+  var texto = document.getElementById('texto-lista').value;
+  if (entidadeAtual === 'estudantes') {
+    var op = opcoesImportacao();
+    if (!op.id_turma && !op.nova_turma) {
+      mensagem('msg-importar', 'Escolha a turma de destino ou informe o nome da nova turma.');
+      return;
+    }
+  }
+  var btn = document.getElementById('btn-previa');
+  btn.disabled = true; btn.textContent = 'Conferindo…';
+  chamar('previaImportacao', token, entidadeAtual, texto, opcoesImportacao())
+    .then(function(r) {
+      previaAtual = r;
+      var s = r.resumo;
+      var colunas = Object.keys(r.linhas[0] ? r.linhas[0].dados : {});
+      document.getElementById('previa-importacao').innerHTML =
+        '<p><strong>Prévia:</strong> ' + s.total + ' linha(s) · ' + s.novos + ' novo(s) · ' +
+        s.existentes + ' já existente(s) · ' + s.conflitos + ' conflito(s) · ' +
+        s.duplicados + ' duplicado(s) na lista · ' + s.problemas + ' problema(s). ' +
+        'Confira os checkboxes: só o marcado entra.</p>' +
+        '<table><thead><tr><th></th><th>Linha</th>' +
+        colunas.map(function(c){ return '<th>' + esc(c.replace(/_/g,' ')) + '</th>'; }).join('') +
+        '<th>Situação</th></tr></thead><tbody>' +
+        r.linhas.map(function(l, idx) {
+          return '<tr class="' + esc(l.situacao) + '"><td><input type="checkbox" class="chk-previa" data-idx="' + idx + '"' +
+            (l.marcado ? ' checked' : '') + (l.selecionavel ? '' : ' disabled') + '></td>' +
+            '<td>' + l.linha + '</td>' +
+            colunas.map(function(c){ return '<td>' + esc(l.dados[c]) + '</td>'; }).join('') +
+            '<td>' + esc(l.situacao) + (l.detalhe ? ' — ' + esc(l.detalhe) : '') + '</td></tr>';
+        }).join('') + '</tbody></table>' +
+        '<div class="acoes"><button type="button" id="btn-confirmar-importacao">Confirmar inserção dos marcados</button></div>';
+      document.getElementById('btn-confirmar-importacao')
+        .addEventListener('click', confirmarImportacaoUI);
+      mensagem('msg-importar', '');
+    }).catch(function(e){ mensagem('msg-importar', e.message); })
+    .finally(function(){ btn.disabled = false; btn.textContent = 'Gerar prévia'; });
+});
+
+function confirmarImportacaoUI() {
+  if (!previaAtual) return;
+  var marcadas = [];
+  document.querySelectorAll('.chk-previa').forEach(function(chk) {
+    if (chk.checked) marcadas.push(previaAtual.linhas[Number(chk.dataset.idx)]);
+  });
+  if (!marcadas.length) { alert('Marque pelo menos uma linha na prévia.'); return; }
+  var btn = document.getElementById('btn-confirmar-importacao');
+  btn.disabled = true; btn.textContent = 'Inserindo…';
+  chamar('confirmarImportacao', token, entidadeAtual, marcadas, opcoesImportacao())
+    .then(function(r) {
+      recentes = {}; selecionados = {};
+      r.inseridos.forEach(function(id){ recentes[id] = true; selecionados[id] = true; });
+      document.getElementById('previa-importacao').innerHTML = '';
+      previaAtual = null;
+      mensagem('msg-importar', r.totalInseridos + ' registro(s) inserido(s)/atualizado(s)' +
+        (r.ignorados ? ', ' + r.ignorados + ' ignorado(s)' : '') +
+        '. Eles estão destacados e selecionados na lista abaixo para você conferir e corrigir em massa, se precisar.', 'ok');
+      carregarBase();
+      chamar('obterPainel', token).then(function(p){ painel = p; desenharPainel(); });
+    }).catch(function(e){ mensagem('msg-importar', e.message); })
+    .finally(function(){ btn.disabled = false; btn.textContent = 'Confirmar inserção dos marcados'; });
+}
+
+
+/* ===== Passo 3: edição em massa pelos checkboxes + matriz ===== */
+var CAMPOS_MASSA = {
+  estudantes: [
+    ['nee','Marcar como NEE', ['SIM','NAO']],
+    ['situacao','Situação', ['CURSANDO','TRANSFERIDO','EVADIDO','CONCLUIDO']]
+  ],
+  professores: [
+    ['papel','Papel', ['PROFESSOR','PROFESSOR_ESPECIALISTA_AEE']],
+    ['status','Status', ['ATIVO','ENCERRADO']]
+  ],
+  turmas: [
+    ['turno','Turno', ['MANHA','TARDE','NOITE','INTEGRAL']],
+    ['etapa','Etapa', ['FUNDAMENTAL','MEDIO']],
+    ['tipo_turma','Tipo', ['REGULAR','ELETIVA','APE','PCA','GRUPO','OUTRA']],
+    ['ano_letivo','Ano letivo', null],
+    ['status','Status', ['ATIVA','INATIVA']]
+  ],
+  disciplinas: [
+    ['area_conhecimento','Área', ['LINGUAGENS','MATEMATICA','CIENCIAS_NATUREZA','CIENCIAS_HUMANAS','SEM_AREA']],
+    ['etapa','Etapa', ['FUNDAMENTAL','MEDIO']],
+    ['tipo_disciplina','Tipo', ['REGULAR','ELETIVA','APROFUNDAMENTO','PROJETO','OUTRA']],
+    ['status','Status', ['ATIVA','INATIVA']]
+  ],
+  salas: [
+    ['acessivel','Sala adaptada (acessível)', ['SIM','NAO']],
+    ['uso_educacao_especial','Educação especial', ['SIM','NAO']],
+    ['tipo_ambiente','Tipo', ['SALA_AULA','SALA_EDUCACAO_ESPECIAL','SALA_RECURSO_AEE','SALA_ATENDIMENTO_INDIVIDUALIZADO','SALA_APOIO','LABORATORIO','BIBLIOTECA','AUDITORIO','QUADRA','OUTRO']],
+    ['capacidade','Capacidade', null],
+    ['status','Status', ['ATIVA','INATIVA','MANUTENCAO']]
+  ]
+};
+var massaCampoAtual = '';
+
+function desenharEdicaoMassa() {
+  var campos = CAMPOS_MASSA[entidadeAtual] || [];
+  var sel = document.getElementById('massa-campo');
+  if (!campos.some(function(c){ return c[0] === massaCampoAtual; })) {
+    massaCampoAtual = campos.length ? campos[0][0] : '';
+  }
+  sel.innerHTML = campos.map(function(c) {
+    return '<option value="' + c[0] + '"' +
+      (c[0] === massaCampoAtual ? ' selected' : '') + '>' + esc(c[1]) + '</option>';
+  }).join('');
+  var campo = campos.filter(function(c){ return c[0] === massaCampoAtual; })[0];
+  var wrap = document.getElementById('massa-valor-wrap');
+  if (!campo) { wrap.innerHTML = ''; return; }
+  wrap.innerHTML = campo[2]
+    ? '<select id="massa-valor">' + campo[2].map(function(v) {
+        return '<option value="' + v + '">' + v + '</option>'; }).join('') + '</select>'
+    : '<input id="massa-valor" style="width:120px" placeholder="valor">';
+}
+
+document.getElementById('massa-campo').addEventListener('change', function(ev) {
+  massaCampoAtual = ev.target.value;
+  desenharEdicaoMassa();
+});
+
+document.getElementById('btn-massa-editar').addEventListener('click', function() {
+  var ids = Object.keys(selecionados).filter(function(k){ return selecionados[k]; });
+  if (!ids.length) { alert('Selecione pelo menos um registro nos checkboxes.'); return; }
+  var valorEl = document.getElementById('massa-valor');
+  var valor = valorEl ? valorEl.value.trim() : '';
+  if (!valor) { alert('Escolha ou digite o valor para aplicar.'); return; }
+  var btn = this;
+  btn.disabled = true; btn.textContent = 'Aplicando…';
+  chamar('editarEmMassa', token, entidadeAtual, ids, massaCampoAtual, valor)
+    .then(function(r) {
+      mensagem('msg-importar', r.feitos + ' registro(s) atualizado(s): ' +
+        massaCampoAtual + ' = ' + r.valor + '.', 'ok');
+      carregarBase();
+      chamar('obterPainel', token).then(function(p){ painel = p; desenharPainel(); });
+    }).catch(function(e){ mensagem('msg-importar', e.message); })
+    .finally(function(){ btn.disabled = false; btn.textContent = 'Aplicar aos selecionados'; });
+});
+
+/* ----- matriz ----- */
+var matrizDados = null;
+
+function opcoesProfessor(selecionado) {
+  return '<option value="">— sem professor —</option>' +
+    matrizDados.professores.map(function(p) {
+      return '<option value="' + esc(p.id_pessoa) + '"' +
+        (p.id_pessoa === selecionado ? ' selected' : '') + '>' +
+        esc(p.nome) + '</option>';
+    }).join('');
+}
+
+function carregarMatriz() {
+  chamar('obterMatriz', token).then(function(r) {
+    matrizDados = r;
+    var selTurma = document.getElementById('matriz-turma');
+    var atual = selTurma.value;
+    selTurma.innerHTML = r.turmas.map(function(t) {
+      return '<option value="' + esc(t.id) + '">' + esc(t.nome) +
+        (t.turno ? ' · ' + esc(t.turno) : '') + '</option>';
+    }).join('');
+    if (atual && r.turmas.some(function(t){ return t.id === atual; })) {
+      selTurma.value = atual;
+    }
+    desenharMatriz();
+  }).catch(function(e){ mensagem('msg-matriz', e.message); });
+}
+
+function desenharMatriz() {
+  if (!matrizDados) return;
+  var idTurma = document.getElementById('matriz-turma').value;
+  var turma = matrizDados.turmas.filter(function(t){ return t.id === idTurma; })[0];
+  document.getElementById('matriz-diretor').innerHTML =
+    opcoesProfessor(turma ? turma.id_diretor_turma : '');
+  document.getElementById('matriz-origem').innerHTML =
+    matrizDados.turmas.filter(function(t){ return t.id !== idTurma; })
+      .map(function(t) {
+        return '<option value="' + esc(t.id) + '">' + esc(t.nome) + '</option>';
+      }).join('');
+  var aloc = {};
+  matrizDados.alocacoes.forEach(function(a) {
+    if (a.id_turma === idTurma) aloc[a.id_disciplina] = a;
+  });
+  var comProfessor = 0;
+  document.getElementById('matriz-grade').innerHTML =
+    '<table><thead><tr><th></th><th>Disciplina</th><th>Professor</th>' +
+    '<th>Aulas/semana</th></tr></thead><tbody>' +
+    matrizDados.disciplinas.map(function(d) {
+      var a = aloc[d.id];
+      if (a && a.id_professor) comProfessor++;
+      return '<tr data-disciplina="' + esc(d.id) + '">' +
+        '<td><input type="checkbox" class="chk-matriz"' +
+          (a ? ' checked' : '') + '></td>' +
+        '<td>' + esc(d.nome) + (d.sigla ? ' (' + esc(d.sigla) + ')' : '') + '</td>' +
+        '<td><select class="matriz-prof">' +
+          opcoesProfessor(a ? a.id_professor : '') + '</select></td>' +
+        '<td><input class="matriz-aulas" inputmode="numeric" style="width:80px" value="' +
+          esc(a ? a.aulas_semanais : '') + '"></td></tr>';
+    }).join('') + '</tbody></table>';
+  document.getElementById('matriz-resumo').textContent =
+    comProfessor + ' de ' + matrizDados.disciplinas.length +
+    ' disciplinas com professor nesta turma.';
+  document.querySelectorAll('.matriz-prof').forEach(function(sel) {
+    sel.addEventListener('change', function() {
+      var chk = sel.closest('tr').querySelector('.chk-matriz');
+      if (sel.value) chk.checked = true;
+    });
+  });
+  desenharCargas();
+}
+
+function desenharCargas() {
+  var nomes = {};
+  matrizDados.professores.forEach(function(p){ nomes[p.id_pessoa] = p.nome; });
+  var turmas = {};
+  matrizDados.turmas.forEach(function(t){ turmas[t.id] = t.nome; });
+  var carga = {};
+  matrizDados.alocacoes.forEach(function(a) {
+    if (!carga[a.id_professor]) carga[a.id_professor] = { aulas: 0, turmas: {} };
+    carga[a.id_professor].aulas += Number(a.aulas_semanais || 0);
+    carga[a.id_professor].turmas[turmas[a.id_turma] || a.id_turma] = true;
+  });
+  var ids = Object.keys(carga).sort(function(x, y) {
+    return (nomes[x] || x).localeCompare(nomes[y] || y);
+  });
+  document.getElementById('matriz-cargas').innerHTML = !ids.length
+    ? '<p>Nenhuma alocação ainda. Monte a primeira turma acima.</p>'
+    : '<table><thead><tr><th>Professor</th><th>Aulas/semana</th><th>Turmas</th></tr></thead><tbody>' +
+      ids.map(function(id) {
+        return '<tr><td>' + esc(nomes[id] || id) + '</td><td>' +
+          carga[id].aulas + '</td><td>' +
+          esc(Object.keys(carga[id].turmas).join(', ')) + '</td></tr>';
+      }).join('') + '</tbody></table>';
+}
+
+document.getElementById('matriz-turma').addEventListener('change', desenharMatriz);
+document.getElementById('matriz-todos').addEventListener('change', function(ev) {
+  document.querySelectorAll('.chk-matriz').forEach(function(chk) {
+    chk.checked = ev.target.checked;
+  });
+});
+
+document.getElementById('btn-matriz-salvar').addEventListener('click', function() {
+  var linhas = [];
+  document.querySelectorAll('#matriz-grade tr[data-disciplina]').forEach(function(tr) {
+    if (!tr.querySelector('.chk-matriz').checked) return;
+    linhas.push({
+      id_disciplina: tr.dataset.disciplina,
+      id_professor: tr.querySelector('.matriz-prof').value,
+      aulas_semanais: tr.querySelector('.matriz-aulas').value.trim()
+    });
+  });
+  var btn = this;
+  btn.disabled = true; btn.textContent = 'Salvando…';
+  chamar('salvarMatriz', token, document.getElementById('matriz-turma').value,
+      linhas, document.getElementById('matriz-diretor').value)
+    .then(function(r) {
+      mensagem('msg-matriz', r.gravadas + ' alocação(ões) gravada(s)' +
+        (r.encerradas ? ', ' + r.encerradas + ' encerrada(s)' : '') + '.', 'ok');
+      carregarMatriz();
+    }).catch(function(e){ mensagem('msg-matriz', e.message); })
+    .finally(function(){ btn.disabled = false; btn.textContent = 'Salvar matriz da turma'; });
+});
+
+document.getElementById('btn-matriz-copiar').addEventListener('click', function() {
+  var origem = document.getElementById('matriz-origem').value;
+  if (!origem) { alert('Não há outra turma para copiar.'); return; }
+  var btn = this;
+  btn.disabled = true; btn.textContent = 'Copiando…';
+  chamar('copiarMatriz', token, origem,
+      document.getElementById('matriz-turma').value)
+    .then(function(r) {
+      mensagem('msg-matriz', r.copiadas + ' alocação(ões) copiada(s); ' +
+        r.ignoradas + ' ignorada(s) por já ter professor nesta turma.', 'ok');
+      carregarMatriz();
+    }).catch(function(e){ mensagem('msg-matriz', e.message); })
+    .finally(function(){ btn.disabled = false; btn.textContent = 'Copiar para esta turma'; });
+});
+
+/* ================= PASSO 4 — IMPORTAÇÃO · SEMENTE 2026 ================= */
+/* SEMENTE-INICIO (funções puras, testáveis fora do navegador) */
+function normalizarSemente(v) {
+  return String(v == null ? '' : v).toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ').trim();
+}
+function analisarCsvSemente(texto) {
+  var linhas = [], linha = [], campo = '', aspas = false;
+  texto = String(texto || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  var primeira = texto.split('\n')[0] || '';
+  var delimitador = ['\t', ';', ','].sort(function(a, b) {
+    return primeira.split(b).length - primeira.split(a).length;
+  })[0];
+  for (var i = 0; i < texto.length; i++) {
+    var c = texto[i];
+    if (aspas) {
+      if (c === '"') {
+        if (texto[i + 1] === '"') { campo += '"'; i++; }
+        else aspas = false;
+      } else campo += c;
+    } else if (c === '"') aspas = true;
+    else if (c === delimitador) {
+      linha.push(campo.trim()); campo = '';
+    } else if (c === '\n') {
+      linha.push(campo.trim()); campo = '';
+      if (linha.some(function(x){ return x; })) linhas.push(linha);
+      linha = [];
+    } else campo += c;
+  }
+  linha.push(campo.trim());
+  if (linha.some(function(x){ return x; })) linhas.push(linha);
+  if (!linhas.length) return [];
+  var cab = linhas[0].map(normalizarSemente);
+  return linhas.slice(1).map(function(l) {
+    var obj = {};
+    cab.forEach(function(c, j){ obj[c] = l[j] || ''; });
+    return obj;
+  });
+}
+var ATIVIDADES_SEMENTE = ['atividade ape',
+  'assessoramento tecnico pedagogico emti'];
+function papelSemente(funcao, disciplina) {
+  var f = normalizarSemente(funcao || '');
+  if (disciplina === 'Professor de Educação Especial') {
+    return 'PROFESSOR_ESPECIALISTA_AEE';
+  }
+  if (!funcao) return 'PROFESSOR';
+  if (f.indexOf('diretor') !== -1) return 'GESTAO';
+  if (f.indexOf('coordenador') !== -1) return 'COORDENACAO';
+  if (f.indexOf('assistente') !== -1) return 'SECRETARIA';
+  return 'ADMINISTRATIVO';
+}
+function montarPayloadSemente(backup, vagasAcad, vagasAdmin, opcoes) {
+  opcoes = opcoes || {};
+  var cal = (backup.calendars || [])[0] || {};
+  var profPorId = {}, discPorId = {}, turmaPorId = {};
+  (backup.professors || []).forEach(function(p){ profPorId[p.id] = p.name; });
+  (backup.disciplinas || []).forEach(function(d){ discPorId[d.id] = d; });
+  (cal.turmas || []).forEach(function(t){ turmaPorId[t.id] = t.name; });
+
+  /* pessoas + papéis (um item por vínculo/matrícula) */
+  var pessoasMap = {};
+  function pessoaItem(nome, matricula, formacao, papel, funcao, ch, fonte) {
+    var chave = normalizarSemente(nome) + '|' + matricula;
+    if (!pessoasMap[chave]) {
+      pessoasMap[chave] = { nome: nome, matricula: matricula,
+        formacao: formacao || '', papel: papel, funcao: funcao || '',
+        ch: ch || '', fonte: fonte, atividades: [] };
+    }
+    return pessoasMap[chave];
+  }
+  var habilitacoes = [];
+  vagasAcad.forEach(function(l) {
+    var nome = l.nome, mat = l['matricula funcional'], disc = l.disciplina;
+    var ehAtividade = ATIVIDADES_SEMENTE.indexOf(
+      normalizarSemente(disc)) !== -1;
+    var item = pessoaItem(nome, mat, l.formacao,
+      papelSemente('', disc), '', '', 'sistema acadêmico estadual');
+    if (ehAtividade) {
+      item.atividades.push({ nome: disc, ch: l.ch });
+    } else {
+      habilitacoes.push({ professor: nome, matricula: mat,
+        disciplina: disc, ch: l.ch, formacao: l.formacao });
+    }
+  });
+  vagasAdmin.forEach(function(l) {
+    pessoaItem(l.nome, l['matricula funcional'], l.formacao,
+      papelSemente(l.funcao, ''), l.funcao, l.ch, 'sistema acadêmico estadual');
+  });
+
+  /* disciplinas/componentes: união backup + sistema acadêmico, sem atividades */
+  var discMap = {};
+  function registrarDisc(nome, semestre, fonte) {
+    if (!nome || ATIVIDADES_SEMENTE.indexOf(
+        normalizarSemente(nome)) !== -1) return;
+    var chave = normalizarSemente(nome);
+    if (!discMap[chave]) {
+      discMap[chave] = { nome: nome, semestres: {}, fontes: {},
+        tipo: normalizarSemente(nome).indexOf('projeto') === 0
+          ? 'PROJETO' : 'OUTRA', area: 'SEM_AREA' };
+    }
+    discMap[chave].semestres[semestre] = true;
+    discMap[chave].fontes[fonte] = true;
+  }
+  (backup.disciplinas || []).forEach(function(d) {
+    registrarDisc(d.name, '1º semestre de 2026', 'backup da escola');
+  });
+  vagasAcad.forEach(function(l) {
+    registrarDisc(l.disciplina, '2º semestre de 2026', 'sistema acadêmico');
+  });
+  var disciplinas = Object.keys(discMap).map(function(chave) {
+    var d = discMap[chave];
+    return { nome: d.nome, tipo: d.tipo, area: d.area,
+      vigencia: Object.keys(d.semestres).join(' e '),
+      fonte: Object.keys(d.fontes).join(' + ') };
+  }).sort(function(a, b){ return a.nome.localeCompare(b.nome); });
+
+  /* matriz + grade a partir das alocações do backup */
+  var matrizMap = {}, grade = [];
+  Object.keys(cal.allocations || {}).forEach(function(chave) {
+    var partes = chave.split('-');
+    var slot = Number(partes.pop()), dia = Number(partes.pop());
+    var turma = turmaPorId[partes.join('-')];
+    (cal.allocations[chave] || []).forEach(function(a) {
+      var disc = discPorId[a.discId] ? discPorId[a.discId].name : '';
+      var prof = profPorId[a.profId] || '';
+      if (!turma || !disc || !prof) return;
+      grade.push({ turma: turma, dia: dia, ordem: slot + 1,
+        disciplina: disc, professor: prof });
+      var mk = turma + '|' + disc + '|' + prof;
+      if (!matrizMap[mk]) {
+        matrizMap[mk] = { turma: turma, disciplina: disc,
+          professor: prof, aulas: 0 };
+      }
+      matrizMap[mk].aulas++;
+    });
+  });
+  var matriz = Object.keys(matrizMap).map(function(k){ return matrizMap[k]; })
+    .sort(function(a, b) {
+      return (a.turma + a.disciplina).localeCompare(b.turma + b.disciplina);
+    });
+
+  /* calendário + períodos */
+  var dias = Object.keys(cal.dayMarks || {}).sort().map(function(data) {
+    return { data: data, tipo: cal.dayMarks[data],
+      equivalencia: (cal.workingSaturdays || {})[data] || '' };
+  });
+  var periodos = (cal.periods || []).map(function(p) {
+    var letivos = dias.filter(function(d) {
+      return d.data >= p.start && d.data <= p.end &&
+        (d.tipo === 'letivo' || d.tipo === 'sabado_letivo');
+    }).length;
+    return { nome: p.name, inicio: p.start, fim: p.end,
+      diasLetivos: letivos };
+  });
+
+  return {
+    grupos: opcoes.grupos || {},
+    opcoes: {
+      atualizarExistentes: !!opcoes.atualizarExistentes,
+      incluirConflitos1A: !!opcoes.incluirConflitos1A
+    },
+    pessoas: Object.keys(pessoasMap).map(function(k){ return pessoasMap[k]; }),
+    disciplinas: disciplinas,
+    habilitacoes: habilitacoes,
+    matriz: matriz,
+    grade: grade,
+    calendario: { periodos: periodos, dias: dias }
+  };
+}
+/* SEMENTE-FIM */
+
+var sementePayload = null;
+
+function lerArquivoSemente(inputId, textoId) {
+  var input = document.getElementById(inputId);
+  if (!input.files || !input.files[0]) return;
+  var leitor = new FileReader();
+  leitor.onload = function() {
+    document.getElementById(textoId).value = String(leitor.result || '');
+    mensagem('msg-semente', 'Arquivo lido: ' + input.files[0].name +
+      '. Agora gere a prévia.', 'ok');
+  };
+  leitor.readAsText(input.files[0]);
+}
+
+function gerarPreviaSemente() {
+  var backup, vagasAcad, vagasAdmin;
+  try {
+    backup = JSON.parse(document.getElementById('semente-backup').value);
+    vagasAcad = analisarCsvSemente(
+      document.getElementById('semente-acad').value);
+    vagasAdmin = analisarCsvSemente(
+      document.getElementById('semente-admin').value);
+  } catch (e) {
+    mensagem('msg-semente', 'Não consegui ler os arquivos: ' + e.message +
+      ' Confira se o backup é o JSON e os outros dois são os CSVs do sistema acadêmico.');
+    return;
+  }
+  if (!backup.calendars || !vagasAcad.length) {
+    mensagem('msg-semente', 'Falta arquivo: preciso do backup JSON e do ' +
+      'CSV de vagas acadêmicas (o de administrativas é opcional, mas recomendado).');
+    return;
+  }
+  sementePayload = montarPayloadSemente(backup, vagasAcad, vagasAdmin, {});
+  chamar('obterEstadoSemente', token).then(function(estado) {
+    desenharPreviaSemente(estado, vagasAcad.length, vagasAdmin.length);
+  }).catch(function(e){ mensagem('msg-semente', e.message); });
+}
+
+function desenharPreviaSemente(estado, linhasAcad, linhasAdmin) {
+  var p = sementePayload;
+  var nomesExistentes = {};
+  estado.nomesPessoas.forEach(function(n){ nomesExistentes[n] = true; });
+  var nomesNovos = {}, nomesTotal = {};
+  p.pessoas.forEach(function(item) {
+    nomesTotal[normalizarSemente(item.nome)] = true;
+    if (!nomesExistentes[normalizarSemente(item.nome)]) {
+      nomesNovos[normalizarSemente(item.nome)] = true;
+    }
+  });
+  var discExistentes = {};
+  estado.disciplinas.forEach(function(n){ discExistentes[n] = true; });
+  var discNovas = p.disciplinas.filter(function(d) {
+    return !discExistentes[normalizarSemente(d.nome)];
+  }).length;
+  var matrizOutras = p.matriz.filter(function(m) {
+    return normalizarSemente(m.turma) !== normalizarSemente('1ª SÉRIE A');
+  });
+  var matriz1A = p.matriz.length - matrizOutras.length;
+  function linhaGrupo(id, titulo, detalhe, marcado) {
+    return '<tr><td><input type="checkbox" class="chk-semente" data-grupo="' +
+      id + '"' + (marcado ? ' checked' : '') + '></td><td><strong>' +
+      esc(titulo) + '</strong><br>' + esc(detalhe) + '</td></tr>';
+  }
+  document.getElementById('previa-semente').innerHTML =
+    '<p>Prévia classificada — nada foi gravado ainda. Desmarque o que não ' +
+    'quiser importar; conflitos nascem desmarcados.</p>' +
+    '<table><thead><tr><th></th><th>Grupo</th></tr></thead><tbody>' +
+    linhaGrupo('pessoas', 'Pessoas e papéis',
+      Object.keys(nomesNovos).length + ' nome(s) novo(s) de ' +
+      Object.keys(nomesTotal).length + ' (' + p.pessoas.length +
+      ' vínculos com matrícula; ' + linhasAcad + ' linhas acadêmicas e ' +
+      linhasAdmin + ' administrativas no sistema acadêmico). Existentes só ' +
+      'atualizam matrícula/formação se a opção abaixo estiver marcada.',
+      true) +
+    linhaGrupo('disciplinas', 'Disciplinas e componentes',
+      discNovas + ' nova(s) além das ' + estado.disciplinas.length +
+      ' da base, com vigência por semestre nas observações. Atividade ' +
+      'APE e assessoramento EMTI não viram disciplina: vão para o papel.',
+      true) +
+    linhaGrupo('habilitacoes', 'Habilitações docentes',
+      p.habilitacoes.length + ' linha(s) professor × disciplina com CH ' +
+      'e formação nas observações (a aba não tem campo próprio de CH).',
+      true) +
+    linhaGrupo('matriz', 'Matriz das outras cinco turmas',
+      matrizOutras.length + ' vínculo(s) do backup (1º semestre). A ' +
+      'matriz manual da 1ª série A (' + matriz1A + ' vínculos no backup) ' +
+      'não é tocada, salvo a opção de conflito abaixo.', true) +
+    linhaGrupo('grade', 'Grade de horários + tempos',
+      p.grade.length + ' aula(s) do backup e tempos 1–9 do integral só ' +
+      'com ordem/rótulo — nenhum relógio é inventado.', true) +
+    linhaGrupo('calendario', 'Calendário e bimestres de 2026',
+      p.calendario.dias.length + ' dia(s) marcados e ' +
+      p.calendario.periodos.length + ' período(s), como histórico/modelo.',
+      true) +
+    linhaGrupo('ano2027', 'Criar ano letivo 2027 como PLANEJADO',
+      'Sem ativar: o ano ativo continua o que está na configuração. ' +
+      'Copiar a semente para 2027 é passo futuro, com revisão.', true) +
+    '</tbody></table>' +
+    '<label><input type="checkbox" id="semente-atualizar" checked ' +
+    'style="width:20px;height:20px"> Atualizar existentes só onde falta ' +
+    'matrícula/formação (nunca sobrescrever em silêncio)</label>' +
+    '<label><input type="checkbox" id="semente-conflitos" ' +
+    'style="width:20px;height:20px"> CONFLITO: incluir também a 1ª série A ' +
+    'do backup, substituindo professor/aulas onde diferir da matriz ' +
+    'manual (Arte, Educação Física, Projeto de Vida, Sociologia)</label>' +
+    '<div class="acoes"><button type="button" id="btn-semente-confirmar">' +
+    'Confirmar importação dos grupos marcados</button></div>' +
+    '<div id="msg-semente-resultado"></div>';
+  document.getElementById('btn-semente-confirmar')
+    .addEventListener('click', confirmarSemente);
+  mensagem('msg-semente', 'Prévia pronta. Confira os grupos e confirme.', 'ok');
+}
+
+function confirmarSemente() {
+  if (!sementePayload) return;
+  var grupos = {};
+  document.querySelectorAll('.chk-semente').forEach(function(chk) {
+    grupos[chk.dataset.grupo] = chk.checked;
+  });
+  sementePayload.grupos = grupos;
+  sementePayload.opcoes = {
+    atualizarExistentes:
+      document.getElementById('semente-atualizar').checked,
+    incluirConflitos1A:
+      document.getElementById('semente-conflitos').checked
+  };
+  var btn = document.getElementById('btn-semente-confirmar');
+  btn.disabled = true; btn.textContent = 'Importando…';
+  chamar('importarSemente2026', token, sementePayload).then(function(r) {
+    var rotulos = { pessoas: 'Pessoas/papéis', disciplinas: 'Disciplinas',
+      habilitacoes: 'Habilitações', matriz: 'Matriz', grade: 'Grade',
+      calendario: 'Calendário', ano2027: 'Ano 2027' };
+    var linhas = Object.keys(rotulos).map(function(grupo) {
+      var c = r[grupo];
+      return '<tr><td>' + esc(rotulos[grupo]) + '</td><td>' + c.inseridos +
+        '</td><td>' + c.atualizados + '</td><td>' + c.ignorados +
+        '</td><td>' + c.conflitos + '</td></tr>';
+    }).join('');
+    document.getElementById('msg-semente-resultado').innerHTML =
+      '<div class="ok">Importação concluída. Reimportar os mesmos ' +
+      'arquivos não duplica: o que já existe volta como ignorado.</div>' +
+      '<table><thead><tr><th>Grupo</th><th>Inseridos</th>' +
+      '<th>Atualizados</th><th>Ignorados</th><th>Conflitos</th></tr>' +
+      '</thead><tbody>' + linhas + '</tbody></table>';
+    carregarPainel();
+  }).catch(function(e){
+    mensagem('msg-semente-resultado', e.message);
+  }).finally(function(){
+    btn.disabled = false;
+    btn.textContent = 'Confirmar importação dos grupos marcados';
+  });
+}
+
+[['arquivo-backup','semente-backup'],['arquivo-acad','semente-acad'],
+ ['arquivo-admin','semente-admin']].forEach(function(par) {
+  document.getElementById(par[0]).addEventListener('change', function() {
+    lerArquivoSemente(par[0], par[1]);
+  });
+});
+document.getElementById('btn-semente-previa')
+  .addEventListener('click', gerarPreviaSemente);
+
+iniciar();
+</script>
+</body>
+</html>
