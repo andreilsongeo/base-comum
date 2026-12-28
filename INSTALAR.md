@@ -10,7 +10,7 @@ conta pessoal de alguém que pode sair dela.
 
 Abra o link de cópia e clique em **Fazer uma cópia**:
 
-> [LINK_DE_COPIA_DA_PLANILHA_MODELO]
+> https://docs.google.com/spreadsheets/d/1AbRLkPvlGslewnrd6HJ96Y_h7j-R8lMFj1pEZC1uoIE/copy
 
 Renomeie para algo como **Base Comum Escolar — nome da escola** e guarde
 na pasta da escola no Drive. Não compartilhe a planilha com estudantes:
